@@ -1,0 +1,1556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnboardPro | Insurance Client Management</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --primary: #0891b2;
+    --dark: #164e63;
+    --light: #cffafe;
+    --bg: #f0f9fc;
+    --white: #ffffff;
+    --text: #164e63;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 5px 10px 30px;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.nav-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    margin: 20px 10px 10px;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin-bottom: 5px;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--light);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    min-height: 100vh;
+}
+
+.topbar {
+    background: var(--white);
+    height: 75px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.topbar h2 {
+    font-size: 20px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.profile-icon {
+    background: var(--light);
+    color: var(--primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.content {
+    padding: 30px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: appear 0.25s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome {
+    background: linear-gradient(120deg, #0891b2, #155e75);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.panel h3 {
+    margin-bottom: 18px;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.module-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.module-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(8,145,178,0.1);
+}
+
+.module-card i {
+    font-size: 25px;
+    color: var(--primary);
+    margin-bottom: 17px;
+}
+
+.module-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.module-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.btn:hover {
+    background: var(--dark);
+}
+
+.btn-light {
+    background: var(--light);
+    color: var(--dark);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #ecfeff;
+    color: var(--dark);
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--light);
+    color: var(--dark);
+    font-size: 12px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.progress {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 65%;
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+.menu-overlay {
+    display: none;
+}
+
+@media(max-width: 1000px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .module-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: 0.25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-btn { display: block; }
+
+    .topbar { padding: 0 17px; }
+
+    .content { padding: 18px; }
+
+    .cards, .module-grid, .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>OnboardPro
+    </div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <a class="nav-link active" data-page="home">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <a class="nav-link" data-page="dashboard">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <div class="nav-title">CLIENT MANAGEMENT</div>
+
+    <a class="nav-link" data-page="registration">
+        <i class="fa-solid fa-user-plus"></i> Client Registration
+    </a>
+
+    <a class="nav-link" data-page="kyc">
+        <i class="fa-solid fa-shield-halved"></i> KYC Verification
+    </a>
+
+    <a class="nav-link" data-page="documents">
+        <i class="fa-solid fa-folder-open"></i> Document Collection
+    </a>
+
+    <a class="nav-link" data-page="risk">
+        <i class="fa-solid fa-triangle-exclamation"></i> Risk Assessment
+    </a>
+
+    <a class="nav-link" data-page="recommendations">
+        <i class="fa-solid fa-star"></i> Policy Recommendation
+    </a>
+
+    <a class="nav-link" data-page="clients">
+        <i class="fa-solid fa-users"></i> Client Listing
+    </a>
+
+    <a class="nav-link" data-page="details">
+        <i class="fa-solid fa-address-card"></i> Client Detail
+    </a>
+
+    <div class="nav-title">REPORTS & ACCOUNT</div>
+
+    <a class="nav-link" data-page="reports">
+        <i class="fa-solid fa-chart-column"></i> Reports
+    </a>
+
+    <a class="nav-link" data-page="login">
+        <i class="fa-solid fa-user-lock"></i> Login / Register
+    </a>
+
+</aside>
+
+<!-- MAIN AREA -->
+<main class="main">
+
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:15px;">
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <h2 id="pageTitle">Home</h2>
+        </div>
+
+        <div class="profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <span>Admin</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+
+            <div class="welcome">
+                <h1>Welcome to OnboardPro!</h1>
+                <p>Your complete Insurance Client Onboarding Management Platform.</p>
+                <p>Manage client registration, KYC verification, documents and policies in one place.</p>
+            </div>
+
+            <div class="section-heading">
+                <h2>Explore Modules</h2>
+                <p>Select a module to get started with client onboarding.</p>
+            </div>
+
+            <div class="module-grid">
+
+                <div class="module-card" data-open="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h3>Dashboard</h3>
+                    <p>View onboarding statistics and activities.</p>
+                </div>
+
+                <div class="module-card" data-open="registration">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <h3>Client Registration</h3>
+                    <p>Register new insurance clients.</p>
+                </div>
+
+                <div class="module-card" data-open="kyc">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>KYC Verification</h3>
+                    <p>Manage client identity verification.</p>
+                </div>
+
+                <div class="module-card" data-open="documents">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <h3>Document Collection</h3>
+                    <p>Collect and manage required documents.</p>
+                </div>
+
+                <div class="module-card" data-open="risk">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Risk Assessment</h3>
+                    <p>Evaluate client risk profiles.</p>
+                </div>
+
+                <div class="module-card" data-open="recommendations">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>Policy Recommendation</h3>
+                    <p>View suitable insurance policy options.</p>
+                </div>
+
+                <div class="module-card" data-open="clients">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Client Listing</h3>
+                    <p>Search and manage client records.</p>
+                </div>
+
+                <div class="module-card" data-open="details">
+                    <i class="fa-solid fa-address-card"></i>
+                    <h3>Client Detail</h3>
+                    <p>View individual client information.</p>
+                </div>
+
+                <div class="module-card" data-open="reports">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <h3>Reports</h3>
+                    <p>View onboarding reports and analytics.</p>
+                </div>
+
+                <div class="module-card" data-open="login">
+                    <i class="fa-solid fa-user-lock"></i>
+                    <h3>Login / Register</h3>
+                    <p>Access the platform account interface.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="page" id="dashboard">
+
+            <div class="section-heading">
+                <h2>Dashboard Overview</h2>
+                <p>Monitor your insurance client onboarding activities.</p>
+            </div>
+
+            <div class="cards">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3 id="totalClients">0</h3>
+                    <p>Total Clients</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3 id="newClients">0</h3>
+                    <p>New Clients</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3 id="pendingClients">0</h3>
+                    <p>Pending Verification</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 id="completionRate">0%</h3>
+                    <p>Completion Rate</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Onboarding Progress</h3>
+                <p>Overall client onboarding completion</p>
+                <div class="progress"><span id="dashboardProgress"></span></div>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Clients</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentClients">
+                            <tr><td colspan="4">No clients registered yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="btn" data-open="registration">Add New Client</button>
+                    <button class="btn btn-light" data-open="kyc">KYC Verification</button>
+                    <button class="btn btn-light" data-open="reports">View Reports</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLIENT REGISTRATION -->
+        <section class="page" id="registration">
+
+            <div class="section-heading">
+                <h2>Client Registration</h2>
+                <p>Enter the client's personal and contact information.</p>
+            </div>
+
+            <div class="panel">
+                <form id="clientForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="clientName" required placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="clientEmail" required placeholder="Enter email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="clientPhone" required placeholder="Enter phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="clientDOB">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="clientGender">
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Occupation</label>
+                            <input type="text" id="clientOccupation" placeholder="Enter occupation">
+                        </div>
+
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="clientCity" placeholder="Enter city">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="clientAddress" placeholder="Enter address">
+                        </div>
+                    </div>
+
+                    <button class="btn" type="submit">Register Client</button>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- KYC VERIFICATION -->
+        <section class="page" id="kyc">
+
+            <div class="section-heading">
+                <h2>KYC Verification</h2>
+                <p>Review and update client verification status.</p>
+            </div>
+
+            <div class="panel">
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="kycClient">
+                        <option value="">Select Client</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Verification Status</label>
+                    <select id="kycStatus">
+                        <option>Pending</option>
+                        <option>Under Review</option>
+                        <option>Verified</option>
+                        <option>Rejected</option>
+                        <option>Incomplete</option>
+                    </select>
+                </div>
+
+                <button class="btn" id="updateKyc">Update KYC Status</button>
+            </div>
+
+            <div class="panel">
+                <h3>KYC Information</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Client</th><th>Email</th><th>KYC Status</th></tr>
+                        </thead>
+                        <tbody id="kycTable">
+                            <tr><td colspan="3">No KYC records available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DOCUMENT COLLECTION -->
+        <section class="page" id="documents">
+
+            <div class="section-heading">
+                <h2>Document Collection</h2>
+                <p>Record documents submitted by clients.</p>
+            </div>
+
+            <div class="panel">
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="documentClient">
+                        <option value="">Select Client</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Document Type</label>
+                    <select id="documentType">
+                        <option>ID Proof (Aadhaar / PAN)</option>
+                        <option>Address Proof</option>
+                        <option>Income Proof</option>
+                        <option>Passport Photo</option>
+                        <option>Signature</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Document</label>
+                    <input type="file" id="documentFile" accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+
+                <button class="btn" id="saveDocument">Save Document Record</button>
+            </div>
+
+            <div class="panel">
+                <h3>Collected Documents</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Client</th><th>Document Type</th><th>File Name</th></tr>
+                        </thead>
+                        <tbody id="documentTable">
+                            <tr><td colspan="3">No documents collected.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RISK ASSESSMENT -->
+        <section class="page" id="risk">
+
+            <div class="section-heading">
+                <h2>Risk Assessment</h2>
+                <p>Record a basic client risk category for demonstration.</p>
+            </div>
+
+            <div class="panel">
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="riskClient">
+                        <option value="">Select Client</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Risk Category</label>
+                    <select id="riskLevel">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Very High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Assessment Notes</label>
+                    <textarea id="riskNotes" placeholder="Enter assessment notes"></textarea>
+                </div>
+
+                <button class="btn" id="saveRisk">Save Risk Assessment</button>
+            </div>
+
+            <div class="panel">
+                <h3>Risk Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Client</th><th>Risk Level</th><th>Notes</th></tr></thead>
+                        <tbody id="riskTable">
+                            <tr><td colspan="3">No risk assessments available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- POLICY RECOMMENDATIONS -->
+        <section class="page" id="recommendations">
+
+            <div class="section-heading">
+                <h2>Policy Recommendation</h2>
+                <p>Record a suggested policy for a client. Final suitability requires qualified review.</p>
+            </div>
+
+            <div class="panel">
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="policyClient">
+                        <option value="">Select Client</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Policy Type</label>
+                    <select id="policyType">
+                        <option>Health Insurance</option>
+                        <option>Life Insurance</option>
+                        <option>Term Insurance</option>
+                        <option>Vehicle Insurance</option>
+                        <option>Property Insurance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Recommendation Notes</label>
+                    <textarea id="policyNotes" placeholder="Enter recommendation notes"></textarea>
+                </div>
+
+                <button class="btn" id="savePolicy">Save Recommendation</button>
+            </div>
+
+            <div class="panel">
+                <h3>Saved Recommendations</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Client</th><th>Policy</th><th>Notes</th></tr></thead>
+                        <tbody id="policyTable">
+                            <tr><td colspan="3">No recommendations available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLIENT LISTING -->
+        <section class="page" id="clients">
+
+            <div class="section-heading">
+                <h2>Client Listing</h2>
+                <p>Search and manage registered clients.</p>
+            </div>
+
+            <div class="panel">
+                <div class="form-group">
+                    <label>Search Clients</label>
+                    <input type="search" id="clientSearch" placeholder="Search by name or email">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th><th>Email</th><th>Phone</th>
+                                <th>KYC Status</th><th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientTable">
+                            <tr><td colspan="5">No clients registered yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLIENT DETAIL -->
+        <section class="page" id="details">
+
+            <div class="section-heading">
+                <h2>Client Details</h2>
+                <p>View the information associated with a registered client.</p>
+            </div>
+
+            <div class="panel">
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="detailClient">
+                        <option value="">Select Client</option>
+                    </select>
+                </div>
+
+                <div id="clientDetailOutput" class="empty-message">
+                    Select a client to view their details.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+
+            <div class="section-heading">
+                <h2>Reports & Analytics</h2>
+                <p>Overview of client onboarding records.</p>
+            </div>
+
+            <div class="cards">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3 id="reportTotal">0</h3>
+                    <p>Total Clients</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 id="reportVerified">0</h3>
+                    <p>Verified Clients</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3 id="reportPending">0</h3>
+                    <p>Pending Clients</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-folder"></i></div>
+                    <h3 id="reportDocuments">0</h3>
+                    <p>Documents Recorded</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>KYC Status Summary</h3>
+                <div id="reportSummary" class="empty-message">No records available.</div>
+            </div>
+
+            <button class="btn" id="exportCSV">Export Client CSV</button>
+
+        </section>
+
+        <!-- LOGIN / REGISTER -->
+        <section class="page" id="login">
+
+            <div class="section-heading">
+                <h2>Login / Register</h2>
+                <p>Demonstration account interface for different user roles.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Login</h3>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="Enter email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter password">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Login As</label>
+                        <select id="loginRole">
+                            <option>Admin</option>
+                            <option>Agent</option>
+                            <option>Client</option>
+                        </select>
+                    </div>
+
+                    <button class="btn" type="submit">Login Demo</button>
+                </form>
+
+                <p class="empty-message">Demo interface only. Real authentication and secure account storage are not implemented.</p>
+            </div>
+
+        </section>
+
+    </div>
+</main>
+</div>
+
+<script>
+// ===============================
+// PAGE NAVIGATION
+// ===============================
+
+const pages = document.querySelectorAll(".page");
+const navLinks = document.querySelectorAll(".nav-link");
+const pageTitle = document.getElementById("pageTitle");
+const sidebar = document.getElementById("sidebar");
+
+function showPage(pageId) {
+    pages.forEach(page => page.classList.remove("active"));
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (!selectedPage) return;
+
+    selectedPage.classList.add("active");
+
+    navLinks.forEach(link => {
+        link.classList.toggle("active", link.dataset.page === pageId);
+    });
+
+    const activeLink = document.querySelector(
+        `.nav-link[data-page="${pageId}"]`
+    );
+
+    pageTitle.textContent = activeLink
+        ? activeLink.textContent.trim()
+        : "OnboardPro";
+
+    sidebar.classList.remove("open");
+    window.scrollTo(0, 0);
+
+    refreshAll();
+}
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        showPage(link.dataset.page);
+    });
+});
+
+document.querySelectorAll("[data-open]").forEach(item => {
+    item.addEventListener("click", () => {
+        showPage(item.dataset.open);
+    });
+});
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+});
+
+// ===============================
+// LOCAL STORAGE
+// ===============================
+
+let clients = JSON.parse(localStorage.getItem("onboardClients")) || [];
+let documents = JSON.parse(localStorage.getItem("onboardDocuments")) || [];
+let risks = JSON.parse(localStorage.getItem("onboardRisks")) || [];
+let policies = JSON.parse(localStorage.getItem("onboardPolicies")) || [];
+
+function saveData() {
+    localStorage.setItem("onboardClients", JSON.stringify(clients));
+    localStorage.setItem("onboardDocuments", JSON.stringify(documents));
+    localStorage.setItem("onboardRisks", JSON.stringify(risks));
+    localStorage.setItem("onboardPolicies", JSON.stringify(policies));
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getClient(id) {
+    return clients.find(client => client.id === id);
+}
+
+function refreshAll() {
+    refreshClientOptions();
+    refreshClientTable();
+    refreshKycTable();
+    refreshDocumentTable();
+    refreshRiskTable();
+    refreshPolicyTable();
+    refreshDashboard();
+    refreshReports();
+}
+
+// ===============================
+// CLIENT REGISTRATION
+// ===============================
+
+document.getElementById("clientForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("clientEmail").value.trim();
+
+    if (clients.some(client => client.email.toLowerCase() === email.toLowerCase())) {
+        alert("A client with this email already exists.");
+        return;
+    }
+
+    const client = {
+        id: Date.now().toString(),
+        name: document.getElementById("clientName").value.trim(),
+        email,
+        phone: document.getElementById("clientPhone").value.trim(),
+        dob: document.getElementById("clientDOB").value,
+        gender: document.getElementById("clientGender").value,
+        occupation: document.getElementById("clientOccupation").value.trim(),
+        city: document.getElementById("clientCity").value.trim(),
+        address: document.getElementById("clientAddress").value.trim(),
+        kyc: "Pending"
+    };
+
+    clients.push(client);
+    saveData();
+    this.reset();
+    refreshAll();
+
+    alert("Client registered successfully!");
+    showPage("clients");
+});
+
+// ===============================
+// CLIENT OPTIONS
+// ===============================
+
+function refreshClientOptions() {
+    const ids = ["kycClient", "documentClient", "riskClient", "policyClient", "detailClient"];
+
+    ids.forEach(id => {
+        const select = document.getElementById(id);
+        const previous = select.value;
+
+        select.innerHTML = '<option value="">Select Client</option>';
+
+        clients.forEach(client => {
+            const option = document.createElement("option");
+            option.value = client.id;
+            option.textContent = client.name;
+            select.appendChild(option);
+        });
+
+        if (clients.some(client => client.id === previous)) {
+            select.value = previous;
+        }
+    });
+}
+
+// ===============================
+// CLIENT LISTING
+// ===============================
+
+function refreshClientTable() {
+    const search = document.getElementById("clientSearch").value.toLowerCase();
+
+    const filtered = clients.filter(client =>
+        client.name.toLowerCase().includes(search) ||
+        client.email.toLowerCase().includes(search)
+    );
+
+    const table = document.getElementById("clientTable");
+
+    if (!filtered.length) {
+        table.innerHTML = '<tr><td colspan="5">No matching clients found.</td></tr>';
+        return;
+    }
+
+    table.innerHTML = filtered.map(client => `
+        <tr>
+            <td>${escapeHTML(client.name)}</td>
+            <td>${escapeHTML(client.email)}</td>
+            <td>${escapeHTML(client.phone)}</td>
+            <td><span class="status">${escapeHTML(client.kyc)}</span></td>
+            <td>
+                <button class="btn btn-light" onclick="viewClient('${client.id}')">View</button>
+                <button class="btn" onclick="deleteClient('${client.id}')">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+document.getElementById("clientSearch").addEventListener("input", refreshClientTable);
+
+function deleteClient(id) {
+    if (!confirm("Are you sure you want to delete this client?")) return;
+
+    clients = clients.filter(client => client.id !== id);
+    documents = documents.filter(doc => doc.clientId !== id);
+    risks = risks.filter(risk => risk.clientId !== id);
+    policies = policies.filter(policy => policy.clientId !== id);
+
+    saveData();
+    refreshAll();
+    alert("Client deleted successfully.");
+}
+
+// ===============================
+// KYC VERIFICATION
+// ===============================
+
+document.getElementById("updateKyc").addEventListener("click", function() {
+    const id = document.getElementById("kycClient").value;
+    const status = document.getElementById("kycStatus").value;
+
+    if (!id) {
+        alert("Please select a client.");
+        return;
+    }
+
+    getClient(id).kyc = status;
+
+    saveData();
+    refreshAll();
+    alert("KYC status updated successfully!");
+});
+
+function refreshKycTable() {
+    const table = document.getElementById("kycTable");
+
+    table.innerHTML = clients.length
+        ? clients.map(client => `
+            <tr>
+                <td>${escapeHTML(client.name)}</td>
+                <td>${escapeHTML(client.email)}</td>
+                <td><span class="status">${escapeHTML(client.kyc)}</span></td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="3">No KYC records available.</td></tr>';
+}
+
+// ===============================
+// DOCUMENT COLLECTION
+// ===============================
+
+document.getElementById("saveDocument").addEventListener("click", function() {
+    const clientId = document.getElementById("documentClient").value;
+    const fileInput = document.getElementById("documentFile");
+    const file = fileInput.files[0];
+
+    if (!clientId || !file) {
+        alert("Please select a client and a document.");
+        return;
+    }
+
+    documents.push({
+        id: Date.now().toString(),
+        clientId,
+        type: document.getElementById("documentType").value,
+        fileName: file.name
+    });
+
+    saveData();
+    fileInput.value = "";
+    refreshAll();
+    alert("Document record saved. The file itself is not uploaded or stored.");
+});
+
+function refreshDocumentTable() {
+    const table = document.getElementById("documentTable");
+
+    table.innerHTML = documents.length
+        ? documents.map(doc => `
+            <tr>
+                <td>${escapeHTML(getClient(doc.clientId)?.name || "Unknown")}</td>
+                <td>${escapeHTML(doc.type)}</td>
+                <td>${escapeHTML(doc.fileName)}</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="3">No documents collected.</td></tr>';
+}
+
+// ===============================
+// RISK ASSESSMENT
+// ===============================
+
+document.getElementById("saveRisk").addEventListener("click", function() {
+    const clientId = document.getElementById("riskClient").value;
+
+    if (!clientId) {
+        alert("Please select a client.");
+        return;
+    }
+
+    risks = risks.filter(risk => risk.clientId !== clientId);
+
+    risks.push({
+        clientId,
+        level: document.getElementById("riskLevel").value,
+        notes: document.getElementById("riskNotes").value.trim()
+    });
+
+    saveData();
+    refreshAll();
+    alert("Risk assessment saved!");
+});
+
+function refreshRiskTable() {
+    const table = document.getElementById("riskTable");
+
+    table.innerHTML = risks.length
+        ? risks.map(risk => `
+            <tr>
+                <td>${escapeHTML(getClient(risk.clientId)?.name || "Unknown")}</td>
+                <td>${escapeHTML(risk.level)}</td>
+                <td>${escapeHTML(risk.notes)}</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="3">No risk assessments available.</td></tr>';
+}
+
+// ===============================
+// POLICY RECOMMENDATION
+// ===============================
+
+document.getElementById("savePolicy").addEventListener("click", function() {
+    const clientId = document.getElementById("policyClient").value;
+
+    if (!clientId) {
+        alert("Please select a client.");
+        return;
+    }
+
+    policies = policies.filter(policy => policy.clientId !== clientId);
+
+    policies.push({
+        clientId,
+        type: document.getElementById("policyType").value,
+        notes: document.getElementById("policyNotes").value.trim()
+    });
+
+    saveData();
+    refreshAll();
+    alert("Policy recommendation saved!");
+});
+
+function refreshPolicyTable() {
+    const table = document.getElementById("policyTable");
+
+    table.innerHTML = policies.length
+        ? policies.map(policy => `
+            <tr>
+                <td>${escapeHTML(getClient(policy.clientId)?.name || "Unknown")}</td>
+                <td>${escapeHTML(policy.type)}</td>
+                <td>${escapeHTML(policy.notes)}</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="3">No recommendations available.</td></tr>';
+}
+
+// ===============================
+// CLIENT DETAILS
+// ===============================
+
+function viewClient(id) {
+    document.getElementById("detailClient").value = id;
+    showPage("details");
+    displayClientDetails();
+}
+
+document.getElementById("detailClient").addEventListener("change", displayClientDetails);
+
+function displayClientDetails() {
+    const client = getClient(document.getElementById("detailClient").value);
+    const output = document.getElementById("clientDetailOutput");
+
+    if (!client) {
+        output.textContent = "Select a client to view their details.";
+        return;
+    }
+
+    output.innerHTML = `
+        <h3>${escapeHTML(client.name)}</h3>
+        <p><b>Email:</b> ${escapeHTML(client.email)}</p>
+        <p><b>Phone:</b> ${escapeHTML(client.phone)}</p>
+        <p><b>Date of Birth:</b> ${escapeHTML(client.dob || "Not provided")}</p>
+        <p><b>Gender:</b> ${escapeHTML(client.gender || "Not provided")}</p>
+        <p><b>Occupation:</b> ${escapeHTML(client.occupation || "Not provided")}</p>
+        <p><b>City:</b> ${escapeHTML(client.city || "Not provided")}</p>
+        <p><b>Address:</b> ${escapeHTML(client.address || "Not provided")}</p>
+        <p><b>KYC Status:</b> ${escapeHTML(client.kyc)}</p>
+    `;
+}
+
+// ===============================
+// DASHBOARD
+// ===============================
+
+function refreshDashboard() {
+    const total = clients.length;
+    const verified = clients.filter(c => c.kyc === "Verified").length;
+    const pending = clients.filter(c => c.kyc === "Pending" || c.kyc === "Under Review").length;
+    const rate = total ? Math.round(verified / total * 100) : 0;
+
+    document.getElementById("totalClients").textContent = total;
+    document.getElementById("newClients").textContent = total;
+    document.getElementById("pendingClients").textContent = pending;
+    document.getElementById("completionRate").textContent = rate + "%";
+    document.getElementById("dashboardProgress").style.width = rate + "%";
+
+    const recent = clients.slice(-5).reverse();
+    document.getElementById("recentClients").innerHTML = recent.length
+        ? recent.map(client => `
+            <tr>
+                <td>${escapeHTML(client.name)}</td>
+                <td>${escapeHTML(client.email)}</td>
+                <td>${escapeHTML(client.phone)}</td>
+                <td><span class="status">${escapeHTML(client.kyc)}</span></td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="4">No clients registered yet.</td></tr>';
+}
+
+// ===============================
+// REPORTS
+// ===============================
+
+function refreshReports() {
+    const verified = clients.filter(c => c.kyc === "Verified").length;
+    const pending = clients.filter(c => c.kyc === "Pending" || c.kyc === "Under Review").length;
+
+    document.getElementById("reportTotal").textContent = clients.length;
+    document.getElementById("reportVerified").textContent = verified;
+    document.getElementById("reportPending").textContent = pending;
+    document.getElementById("reportDocuments").textContent = documents.length;
+
+    const statuses = ["Pending", "Under Review", "Verified", "Rejected", "Incomplete"];
+
+    document.getElementById("reportSummary").innerHTML = statuses.map(status => {
+        const count = clients.filter(c => c.kyc === status).length;
+        return `<p>${status}: <b>${count}</b></p>`;
+    }).join("");
+}
+
+// ===============================
+// CSV EXPORT
+// ===============================
+
+document.getElementById("exportCSV").addEventListener("click", function() {
+    if (!clients.length) {
+        alert("There are no clients to export.");
+        return;
+    }
+
+    const rows = [
+        ["Name", "Email", "Phone", "City", "KYC Status"],
+        ...clients.map(c => [c.name, c.email, c.phone, c.city, c.kyc])
+    ];
+
+    const csv = rows.map(row =>
+        row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
+    ).join("\n");
+
+    const blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "OnboardPro_Clients.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+});
+
+// ===============================
+// DEMO LOGIN
+// ===============================
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const role = document.getElementById("loginRole").value;
+
+    alert("Demo login submitted for " + role + ". Real authentication is not configured.");
+});
+
+// INITIAL LOAD
+refreshAll();
+</script>
+
+</body>
+</html>
+Your Bike Selection
